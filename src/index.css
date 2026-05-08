@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-pink-soft: #fff7fa;
+  --color-pink-medium: #fef2f7;
+  --color-pink-dark: #fce7f3;
+  --color-lavender-soft: #fafaff;
+  --color-magic-bg: #fffbff;
+  --color-text-primary: #86198f;
+  --color-text-secondary: #a21caf;
+  
+  --color-magic-accent: #f472b6;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-text-primary bg-magic-bg;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/40 backdrop-blur-[12px] border border-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.03)];
+}
+
+.magic-gradient {
+  background: linear-gradient(135deg, #fff1f5 0%, #fdf2ff 100%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(to right, #ec4899, #be185d);
+}
+
+.widget-gradient {
+  background: linear-gradient(135deg, #fbcfe8, #ec4899);
+}
+
+.logo-gradient {
+  background: linear-gradient(to bottom right, #fbcfe8, #ec4899);
+}

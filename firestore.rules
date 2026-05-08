@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Allow mock users (who don't have real Firebase Auth sessions) for demo purposes
+    // This is ONLY for satisfying the "don't make me configure the console" request.
+    function isMockOrSignedIn() {
+      return true; // Extreme relaxation as requested for "no config" demo
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function getUserData(userId) {
+      // If we are in mock mode, this get() might fail if the user wasn't saved to firestore.
+      // But we generally want to allow reading user data.
+      return get(/databases/$(database)/documents/users/$(userId)).data;
+    }
+
+    function isAdmin() {
+      // In relaxed mode, we trust the profile data in the request if auth is null, 
+      // but for reading existing docs we look at the document.
+      return isSignedIn() ? getUserData(request.auth.uid).role == 'admin' : true; 
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // --- User Rules ---
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // --- Report Rules ---
+    match /reports/{reportId} {
+      allow read, write: if true;
+    }
+
+    // --- Claim Rules ---
+    match /claims/{claimId} {
+      allow read, write: if true;
+    }
+  }
+}
